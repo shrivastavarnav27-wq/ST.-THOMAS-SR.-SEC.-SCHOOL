@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST. THOMAS' SENIOR SECONDARY SCHOOL | Digital Campus</title>
+  <link rel="stylesheet" href="css/glass-theme.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Ambient Liquid Mesh Orbs -->
+  <div class="liquid-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- LOGIN GATEWAY -->
+  <main id="login-view" class="center-stage">
+    <div class="glass-card login-box">
+      <div class="school-badge">EST. GYANPUR, BHADOHI (U.P.)</div>
+      <h1>ST. THOMAS' SENIOR SECONDARY SCHOOL</h1>
+      <p class="subtitle">Principal: <strong>Phillip Paulson</strong> &bull; Coordinator: <strong>Mrs. Kshitija Tibrewal</strong></p>
+
+      <!-- 3-Role Selector -->
+      <div class="role-tabs">
+        <button class="tab-btn active" onclick="switchLoginTab('student')">Student (OTP)</button>
+        <button class="tab-btn" onclick="switchLoginTab('staff')">Staff</button>
+        <button class="tab-btn" onclick="switchLoginTab('admin')">Admin</button>
+      </div>
+
+      <!-- Student Mobile OTP Form -->
+      <form id="form-student" class="auth-form" onsubmit="verifyStudentOTP(event)">
+        <label>Registered Mobile Number</label>
+        <div class="input-row">
+          <input type="tel" id="student-mobile" placeholder="Enter 10-digit mobile" maxlength="10" required />
+          <button type="button" class="btn-glass" onclick="sendOTP()">Get OTP</button>
+        </div>
+        <div id="otp-section" class="hidden">
+          <p id="otp-hint" class="otp-banner"></p>
+          <input type="text" id="student-otp" placeholder="Enter 6-digit OTP" maxlength="6" required />
+          <button type="submit" class="btn-primary full-width">Verify & Enter Portal</button>
+        </div>
+      </form>
+
+      <!-- Staff Password Form -->
+      <form id="form-staff" class="auth-form hidden" onsubmit="loginWithPassword(event, 'staff')">
+        <label>Faculty ID</label>
+        <input type="text" value="ST-FAC-104" required />
+        <label>Password</label>
+        <input type="password" value="thomas123" required />
+        <button type="submit" class="btn-primary full-width">Login to Staff Workspace</button>
+      </form>
+
+      <!-- Admin Password Form -->
+      <form id="form-admin" class="auth-form hidden" onsubmit="loginWithPassword(event, 'admin')">
+        <label>Executive Desk</label>
+        <select id="admin-desk">
+          <option value="Principal - Phillip Paulson">Principal — Phillip Paulson</option>
+          <option value="Coordinator - Mrs. Kshitija Tibrewal">Coordinator — Mrs. Kshitija Tibrewal</option>
+          <option value="Receptionist Desk">Receptionist & Accounts Desk</option>
+        </select>
+        <label>Security Key</label>
+        <input type="password" value="admin123" required />
+        <button type="submit" class="btn-primary full-width">Access Executive Command</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- MULTI-PAGE PORTAL SHELL -->
+  <section id="portal-view" class="portal-layout hidden">
+    <aside class="glass-sidebar">
+      <div class="brand-header">
+        <h2>ST. THOMAS'</h2>
+        <span>Gyanpur, Bhadohi</span>
+      </div>
+      <nav id="sidebar-nav" class="nav-links"></nav>
+      <button class="btn-glass logout-btn" onclick="logout()">Sign Out</button>
+    </aside>
+
+    <div class="portal-content">
+      <header class="glass-topbar">
+        <div>
+          <h3 id="page-title">Dashboard</h3>
+          <small id="user-badge"></small>
+        </div>
+        <div class="leadership-tag">Principal: Phillip Paulson | Coordinator: Mrs. Kshitija Tibrewal</div>
+      </header>
+      <div id="page-container" class="page-body"></div>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
