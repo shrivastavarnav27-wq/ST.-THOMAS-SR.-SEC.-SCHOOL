@@ -1,0 +1,93 @@
+:root {
+  --bg-dark: #070b14;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.32);
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Liquid Mesh Background */
+.liquid-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55;
+  animation: float 14s infinite alternate ease-in-out;
+}
+.orb-1 { width: 420px; height: 420px; background: #0284c7; top: -80px; left: -60px; }
+.orb-2 { width: 380px; height: 380px; background: #4f46e5; bottom: -90px; right: -40px; animation-delay: -5s; }
+.orb-3 { width: 300px; height: 300px; background: #0d9488; top: 45%; left: 45%; animation-delay: -9s; }
+
+@keyframes float {
+  to { transform: translate(40px, -35px) scale(1.08); }
+}
+
+/* Core Glass Card with Specular Edge */
+.glass-card, .glass-sidebar, .glass-topbar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-highlight);
+  border-left-color: var(--glass-highlight);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  border-radius: 22px;
+}
+
+.center-stage { display: grid; place-items: center; min-height: 100vh; padding: 1.5rem; }
+.login-box { width: 100%; max-width: 460px; padding: 2.2rem; text-align: center; }
+.school-badge { font-size: 0.72rem; letter-spacing: 1.8px; color: var(--accent); margin-bottom: 0.5rem; }
+.login-box h1 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+.role-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1.4rem; }
+.tab-btn {
+  padding: 0.65rem; border-radius: 12px; border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.04); color: var(--text-muted); cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; border: none; }
+
+.auth-form { display: flex; flex-direction: column; gap: 0.85rem; text-align: left; }
+.auth-form label { font-size: 0.8rem; color: var(--text-muted); }
+input, select {
+  width: 100%; padding: 0.75rem 1rem; border-radius: 12px;
+  border: 1px solid var(--glass-border); background: rgba(15, 23, 42, 0.65); color: #fff;
+}
+.input-row { display: flex; gap: 0.5rem; }
+.btn-primary, .btn-glass {
+  padding: 0.75rem 1.1rem; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; white-space: nowrap;
+}
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #060a14; }
+.btn-glass { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid var(--glass-border); }
+.otp-banner { font-size: 0.8rem; color: #4ade80; background: rgba(74, 222, 128, 0.12); padding: 0.5rem; border-radius: 8px; }
+.hidden { display: none !important; }
+
+/* Portal Layout */
+.portal-layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; gap: 1.2rem; padding: 1.2rem; }
+.glass-sidebar { padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+.brand-header span { font-size: 0.8rem; color: var(--accent); }
+.nav-links { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.5rem 0; }
+.nav-item {
+  text-align: left; padding: 0.8rem 1rem; border-radius: 12px; background: transparent;
+  border: 1px solid transparent; color: var(--text-muted); cursor: pointer; font-weight: 500;
+}
+.nav-item.active, .nav-item:hover {
+  background: rgba(255, 255, 255, 0.1); border-color: var(--glass-border); color: #fff;
+}
+
+.portal-content { display: flex; flex-direction: column; gap: 1.2rem; }
+.glass-topbar { padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.leadership-tag { font-size: 0.78rem; color: var(--text-muted); }
+.page-body { display: grid; gap: 1.2rem; }
+.card-pad { padding: 1.5rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
