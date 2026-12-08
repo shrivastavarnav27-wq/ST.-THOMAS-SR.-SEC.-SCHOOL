@@ -43,7 +43,7 @@ npm start
 
 The older root-level `index.html` and `css/` / `js/` files are retained as a static design reference. The Next.js application in `app/` is the intended development entry point.
 
-## Planned modules
+## Working prototype pages\n\nThe `/portal` workspace currently includes separate pages for Overview, Academics, Attendance (interactive month selector), Timetable, Assignments (working status filter), Results, Notices (working category filter), Fees, and Administration. Navigation is responsive and uses fictional placeholder content only. The sign-in forms are not connected to authentication, and no records are persisted.\n\n## Planned modules
 
 Academic records; attendance; homework and assignment uploads; timetable; examinations and results; notices; school calendar; leave applications; student/staff profiles; fees and receipts; admissions; messaging and notifications; staff attendance; library; transport; and administrative reporting.
 
