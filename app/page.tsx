@@ -51,8 +51,8 @@ export default function HomePage() {
           <span className="brandMark">ST</span>
           <span><b>ST. THOMAS&apos;</b><small>Digital Campus · Proposal</small></span>
         </a>
-        <nav><a href="#platform">Platform</a><a href="#leadership">Leadership</a><a href="#portal">Portal access</a></nav>
-        <a className="outlineLink" href="#portal">Explore portal ↗</a>
+        <nav><a href="#platform">Platform</a><a href="#leadership">Leadership</a><a href="/portal">Open portal pages</a></nav>
+        <a className="outlineLink" href="/portal">Open portal ↗</a>
       </header>
 
       <main>
@@ -61,7 +61,7 @@ export default function HomePage() {
             <div className="eyebrow"><span className="pulse" /> THE PROPOSED DIGITAL CAMPUS</div>
             <h1>One campus.<br /><span>One connected</span><br />experience.</h1>
             <p>A modern school management platform designed to bring students, teachers, parents and school administration together in one secure place.</p>
-            <div className="actions"><a className="primaryButton" href="#portal">Explore the portal <span>→</span></a><a className="quietButton" href="#platform">Discover features</a></div>
+            <div className="actions"><a className="primaryButton" href="/portal">Explore working pages <span>→</span></a><a className="quietButton" href="#platform">Discover features</a></div>
             <div className="microTrust">◇ Security-first architecture · Designed for every screen</div>
           </div>
           <div className="previewWrap">
