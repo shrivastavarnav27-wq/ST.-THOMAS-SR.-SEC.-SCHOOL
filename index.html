@@ -1,96 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ST. THOMAS' SENIOR SECONDARY SCHOOL | Digital Campus</title>
-  <link rel="stylesheet" href="css/glass-theme.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A proposed secure digital campus for St. Thomas' School, Gyanpur.">
+  <title>St. Thomas' School | Digital Campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/glass-theme.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <!-- Ambient Liquid Mesh Orbs -->
-  <div class="liquid-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="St Thomas School home"><span class="brand-mark">ST</span><span><b>ST. THOMAS'</b><small>Gyanpur · Digital Campus</small></span></a>
+    <nav class="header-nav"><a href="#features">Platform</a><a href="#leadership">Leadership</a><a href="#access">Portal access</a></nav>
+    <a class="header-cta" href="#access">Explore portal <span>↗</span></a>
+  </header>
 
-  <!-- LOGIN GATEWAY -->
-  <main id="login-view" class="center-stage">
-    <div class="glass-card login-box">
-      <div class="school-badge">EST. GYANPUR, BHADOHI (U.P.)</div>
-      <h1>ST. THOMAS' SENIOR SECONDARY SCHOOL</h1>
-      <p class="subtitle">Principal: <strong>Phillip Paulson</strong> &bull; Coordinator: <strong>Mrs. Kshitija Tibrewal</strong></p>
-
-      <!-- 3-Role Selector -->
-      <div class="role-tabs">
-        <button class="tab-btn active" onclick="switchLoginTab('student')">Student (OTP)</button>
-        <button class="tab-btn" onclick="switchLoginTab('staff')">Staff</button>
-        <button class="tab-btn" onclick="switchLoginTab('admin')">Admin</button>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> THE PROPOSED DIGITAL CAMPUS</div>
+        <h1>One campus.<br><span>One connected</span><br>experience.</h1>
+        <p class="hero-text">A modern school management platform designed to bring students, teachers, parents and school administration together in one secure place.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#access">Explore the portal <span>→</span></a><a class="button button-quiet" href="#features">Discover features</a></div>
+        <div class="hero-note"><span class="shield">◇</span> Security-first architecture · Designed for every screen</div>
       </div>
-
-      <!-- Student Mobile OTP Form -->
-      <form id="form-student" class="auth-form" onsubmit="verifyStudentOTP(event)">
-        <label>Registered Mobile Number</label>
-        <div class="input-row">
-          <input type="tel" id="student-mobile" placeholder="Enter 10-digit mobile" maxlength="10" required />
-          <button type="button" class="btn-glass" onclick="sendOTP()">Get OTP</button>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="preview-window glass">
+          <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>STUDENT OVERVIEW</span><span class="live-tag">PREVIEW</span></div>
+          <div class="preview-welcome"><div><small>WELCOME TO YOUR CAMPUS</small><h2>Your day,<br>at a glance.</h2></div><div class="avatar">ST</div></div>
+          <div class="preview-stats"><div class="mini-stat"><small>ATTENDANCE</small><b>—</b><span>Connected after approval</span></div><div class="mini-stat"><small>ASSIGNMENTS</small><b>—</b><span>Your learning space</span></div></div>
+          <div class="preview-row"><span class="row-icon cyan">▤</span><div><b>Class timetable</b><small>Your daily schedule</small></div><span class="row-arrow">↗</span></div>
+          <div class="preview-row"><span class="row-icon violet">◇</span><div><b>Notices & updates</b><small>School announcements</small></div><span class="row-arrow">↗</span></div>
+          <div class="preview-footer"><span class="tiny-dot"></span> Prototype preview · No student data connected</div>
         </div>
-        <div id="otp-section" class="hidden">
-          <p id="otp-hint" class="otp-banner"></p>
-          <input type="text" id="student-otp" placeholder="Enter 6-digit OTP" maxlength="6" required />
-          <button type="submit" class="btn-primary full-width">Verify & Enter Portal</button>
+        <div class="float-chip chip-top"><span>✦</span> Connected campus</div><div class="float-chip chip-bottom"><span>⌁</span> Built with security in mind</div>
+      </div>
+    </section>
+
+    <section class="trust-strip"><span>DESIGNED FOR THE SCHOOL COMMUNITY</span><div><b>STUDENTS</b><i></i><b>TEACHERS</b><i></i><b>ADMINISTRATION</b><i></i><b>PARENTS</b></div></section>
+
+    <section class="section" id="features">
+      <div class="section-heading"><div class="eyebrow">A UNIFIED SCHOOL WORKSPACE</div><h2>Everything important.<br><span>In one place.</span></h2><p>Planned modules for everyday school operations, with access controlled by each person's role.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card glass"><div class="feature-icon cyan">▦</div><h3>Academic life</h3><p>Attendance, homework, assignments, timetable, examinations and results.</p><span>01 / LEARNING</span></article>
+        <article class="feature-card glass"><div class="feature-icon violet">◈</div><h3>School communication</h3><p>Notices, school calendar, messages, leave requests and notifications.</p><span>02 / CONNECT</span></article>
+        <article class="feature-card glass"><div class="feature-icon mint">₹</div><h3>Fees & accounts</h3><p>Fee records, payment status, receipts and restricted finance workflows.</p><span>03 / FINANCE</span></article>
+        <article class="feature-card glass"><div class="feature-icon pink">⌂</div><h3>School operations</h3><p>Admissions, staff attendance, library, transport and administration reports.</p><span>04 / OPERATIONS</span></article>
+      </div>
+    </section>
+
+    <section class="leadership section" id="leadership">
+      <div><div class="eyebrow">SCHOOL LEADERSHIP</div><h2>Built around the<br><span>school community.</span></h2><p>A proposed platform for St. Thomas' School, with clear role boundaries and administrative oversight.</p></div>
+      <div class="leadership-cards"><article class="leader glass"><span class="leader-symbol">✦</span><small>PRINCIPAL</small><h3>Philip Paulson</h3><p>School leadership</p></article><article class="leader glass"><span class="leader-symbol violet-text">◇</span><small>COORDINATOR</small><h3>Mrs. Kshitija Tibrewal</h3><p>Academic coordination</p></article><article class="leader glass"><span class="leader-symbol mint-text">⌁</span><small>CLASS 7-B TEACHER</small><h3>Mr. Amit Pandey</h3><p>Classroom coordination</p></article></div>
+    </section>
+
+    <section class="access-section section" id="access">
+      <div class="section-heading"><div class="eyebrow">PORTAL ACCESS</div><h2>A dedicated space<br><span>for every role.</span></h2><p>Choose a portal to preview its planned sign-in experience. Authentication is not connected in this prototype.</p></div>
+      <div class="access-layout">
+        <div class="role-list glass">
+          <button class="role-option active" data-role="student"><span class="role-icon">♙</span><span><b>Student portal</b><small>Name + registered mobile + OTP</small></span><span class="chevron">→</span></button>
+          <button class="role-option" data-role="staff"><span class="role-icon violet-text">▣</span><span><b>Teacher & staff</b><small>Staff account + secure sign-in</small></span><span class="chevron">→</span></button>
+          <button class="role-option" data-role="admin"><span class="role-icon mint-text">⌘</span><span><b>Administration</b><small>Principal, VP, accounts & reception</small></span><span class="chevron">→</span></button>
+          <div class="role-security"><span>◇</span><p><b>Protected by design</b><small>Role permissions and server-side authentication are required before launch.</small></p></div>
         </div>
-      </form>
+        <div class="login-panel glass">
+          <div class="login-panel-head"><div><small id="form-kicker">STUDENT ACCESS</small><h3 id="form-title">Welcome back.</h3><p id="form-desc">Sign in to your student workspace.</p></div><div class="lock-mark">⌑</div></div>
+          <form id="login-form" novalidate>
+            <div class="field" id="name-field"><label for="full-name">Student name</label><input id="full-name" autocomplete="name" placeholder="Enter your registered name"></div>
+            <div class="field"><label id="mobile-label" for="identity">Registered mobile number</label><input id="identity" autocomplete="tel" inputmode="tel" placeholder="+91 00000 00000"></div>
+            <div class="field hidden" id="password-field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+            <div class="field hidden" id="desk-field"><label for="admin-role">Administration role</label><select id="admin-role"><option>Principal</option><option>Vice Principal</option><option>Accountant</option><option>Receptionist</option></select></div>
+            <button class="button button-primary submit-button" id="submit-login" type="submit">Request one-time password <span>→</span></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">Preview only: no OTP or login request will be sent.</p>
+          </form>
+          <div class="demo-divider"><span>PROTOTYPE MODE</span></div>
+          <button class="button button-quiet demo-button" id="preview-dashboard" type="button">View sample dashboard <span>↗</span></button>
+          <p class="privacy-note">Please do not enter real student details. This public prototype does not store or transmit form data.</p>
+        </div>
+      </div>
+    </section>
 
-      <!-- Staff Password Form -->
-      <form id="form-staff" class="auth-form hidden" onsubmit="loginWithPassword(event, 'staff')">
-        <label>Faculty ID</label>
-        <input type="text" value="ST-FAC-104" required />
-        <label>Password</label>
-        <input type="password" value="thomas123" required />
-        <button type="submit" class="btn-primary full-width">Login to Staff Workspace</button>
-      </form>
-
-      <!-- Admin Password Form -->
-      <form id="form-admin" class="auth-form hidden" onsubmit="loginWithPassword(event, 'admin')">
-        <label>Executive Desk</label>
-        <select id="admin-desk">
-          <option value="Principal - Phillip Paulson">Principal — Phillip Paulson</option>
-          <option value="Coordinator - Mrs. Kshitija Tibrewal">Coordinator — Mrs. Kshitija Tibrewal</option>
-          <option value="Receptionist Desk">Receptionist & Accounts Desk</option>
-        </select>
-        <label>Security Key</label>
-        <input type="password" value="admin123" required />
-        <button type="submit" class="btn-primary full-width">Access Executive Command</button>
-      </form>
-    </div>
+    <section class="closing glass"><div><div class="eyebrow">THE NEXT CHAPTER</div><h2>A smarter campus<br><span>starts with a secure foundation.</span></h2><p>Prototype first. School review next. Production only after formal approval.</p></div><a class="button button-primary" href="https://github.com/shrivastavarnav27-wq/ST.-THOMAS-SR.-SEC.-SCHOOL">View project repository ↗</a></section>
   </main>
-
-  <!-- MULTI-PAGE PORTAL SHELL -->
-  <section id="portal-view" class="portal-layout hidden">
-    <aside class="glass-sidebar">
-      <div class="brand-header">
-        <h2>ST. THOMAS'</h2>
-        <span>Gyanpur, Bhadohi</span>
-      </div>
-      <nav id="sidebar-nav" class="nav-links"></nav>
-      <button class="btn-glass logout-btn" onclick="logout()">Sign Out</button>
-    </aside>
-
-    <div class="portal-content">
-      <header class="glass-topbar">
-        <div>
-          <h3 id="page-title">Dashboard</h3>
-          <small id="user-badge"></small>
-        </div>
-        <div class="leadership-tag">Principal: Phillip Paulson | Coordinator: Mrs. Kshitija Tibrewal</div>
-      </header>
-      <div id="page-container" class="page-body"></div>
-    </div>
-  </section>
-
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">ST</span><span><b>ST. THOMAS'</b><small>Proposed Digital Campus</small></span></a><span>Concept prototype · Not an official school service</span><span>© 2026 · Project preview</span></footer>
+  <div class="dashboard-modal hidden" id="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="dashboard-title"><div class="modal-card glass"><button class="modal-close" id="close-dashboard" aria-label="Close dashboard">×</button><div class="eyebrow">SAMPLE WORKSPACE · FICTIONAL DATA ONLY</div><h2 id="dashboard-title">Student dashboard</h2><p class="modal-subtitle">This is a visual preview. No real records are connected.</p><div class="dashboard-grid"><div class="dash-tile"><small>ATTENDANCE</small><b>—</b><span>Awaiting approved data</span></div><div class="dash-tile"><small>HOMEWORK</small><b>—</b><span>No records loaded</span></div><div class="dash-tile"><small>UPCOMING</small><b>—</b><span>School calendar</span></div></div><div class="modal-list"><div>▤ <span><b>Timetable</b><small>Daily class schedule</small></span></div><div>◇ <span><b>Notices</b><small>School announcements</small></span></div><div>⌂ <span><b>My profile</b><small>Available after secure sign-in</small></span></div></div><p class="privacy-note">Sample interface only — no student identity, marks, attendance or fees are displayed.</p></div></div>
 </body>
 </html>
