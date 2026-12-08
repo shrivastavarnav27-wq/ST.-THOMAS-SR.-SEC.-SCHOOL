@@ -1,62 +1,84 @@
 # ST. THOMAS' SCHOOL — Digital Campus
 
-A proposal and UI prototype for a secure, responsive school-management platform for **ST. THOMAS' SCHOOL**.
+A student-led proposal for a secure, responsive school-management platform for **ST. THOMAS' SCHOOL**.
 
-> **Status: Phase 1 — review prototype.** This repository is not an official school service and is not approved for real student or staff use. The current website is a front-end concept only. It does not authenticate users, send OTPs, process fees, or store school records.
+> **Status: Phase 1 — public review prototype.** This is not an official school service and has not been approved for production use. The website is a demonstration UI only: it does not authenticate users, send OTPs, process fees, or connect to school records.
 
-## School identity
+## School proposal identity
 
 - **School:** ST. THOMAS' SCHOOL
 - **Principal:** Philip Paulson
 - **Coordinator:** Mrs. Kshitija Tibrewal
 - **Class 7-B teacher:** Mr. Amit Pandey
 
-## Prototype features
+School names and roles are included to identify the proposal context. Confirm permission to use official branding and staff details before any public launch.
 
-- Neon cyan / violet visual system with glassmorphism.
-- Responsive landing page for desktop, tablet and mobile.
-- Student, staff and administration sign-in concept screens.
-- Role-specific sample dashboard preview with fictional/empty data.
-- Clear prototype messaging: no OTP or login request is sent.
+## Phase 1 technology
 
-## Planned platform modules
+- **Application:** Next.js App Router + TypeScript
+- **UI:** Responsive custom CSS, neon cyan/violet palette and glassmorphism
+- **Planned data layer:** PostgreSQL
+- **Planned authentication:** server-side phone OTP for eligible students; MFA for privileged staff
+- **Planned authorisation:** server-enforced role-based access control (RBAC)
+- **CI:** GitHub Actions type-check and production build
 
-Attendance; homework and assignment uploads; timetable; examination results; notices; fees and payment receipts; school calendar; student and staff profiles; leave applications; reports; admissions; messaging and notifications; staff attendance; library; and transport.
+## Run locally
 
-## Planned production architecture
+Requirements: Node.js 20 or newer and npm.
 
-The proposed production stack is:
+```bash
+npm install
+npm run dev
+```
 
-- **Application:** Next.js + TypeScript.
-- **Database and authentication:** PostgreSQL with Supabase Auth / server-side OTP provider integration.
-- **Authorisation:** server-enforced role-based access control (RBAC), least privilege, and MFA for privileged staff.
-- **Files:** private object storage with signed, short-lived access URLs.
-- **Operations:** audit logs, rate limits, encrypted backups, monitoring and tested recovery procedures.
-- **Deployment:** managed hosting with HTTPS, protected environment variables and separate development/staging/production environments.
+Open http://localhost:3000.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [SECURITY.md](SECURITY.md).
+Production build check:
 
-## Run the visual prototype
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-This is a static website at this stage. Open `index.html` in a browser or use a local static server. No environment variables or real credentials are required.
+The older root-level `index.html` and `css/` / `js/` files are retained as a static design reference. The Next.js application in `app/` is the intended development entry point.
 
-## Important security rules
+## Planned modules
 
-- Never commit student names, phone numbers, addresses, marks, attendance, fee details, passwords, OTPs, API keys or private school documents.
-- Never implement authentication by generating or checking OTPs in browser JavaScript.
-- Never trust a role, user ID or permission supplied by the browser.
-- Do not connect real school systems or import real records before written school authorisation and a security review.
-- Use synthetic data only in demonstrations.
+Academic records; attendance; homework and assignment uploads; timetable; examinations and results; notices; school calendar; leave applications; student/staff profiles; fees and receipts; admissions; messaging and notifications; staff attendance; library; transport; and administrative reporting.
 
-## Project stages
+## Roles and access boundaries
 
-1. **Phase 1 — Review prototype:** GitHub project, UI preview, requirements and architecture.
-2. **Phase 2 — Approval and governance:** school approval, data ownership, privacy requirements, roles and hosting decisions.
-3. **Phase 3 — Secure foundation:** database schema, OTP provider, RBAC, audit logging, tests and deployment pipeline.
-4. **Phase 4 — Module development:** academics, communication, finance and school operations.
-5. **Phase 5 — Controlled pilot:** test accounts, staff training, backup/restore tests and security review.
-6. **Phase 6 — ERP transition:** only after school approval, reconciliation, migration planning and rollback readiness.
+- **Student:** own approved profile, timetable, attendance, assignments, results, notices, leave and fee status.
+- **Teacher:** assigned classes/subjects and explicitly permitted academic workflows.
+- **Receptionist:** approved admissions and reception workflows.
+- **Accountant:** fee ledger, reconciliation and receipts.
+- **Vice Principal:** approved academic and operational oversight.
+- **Principal:** school-wide oversight and explicitly authorised administration.
 
-## Project ownership and approval
+A role must be assigned by an authorised server-side workflow. Never trust a role or permission supplied by the browser.
 
-This is a student-led proposal. The school must approve the project, data processing, hosting, vendor accounts, payments and any production rollout. The prototype must not be represented as an official school platform until that approval is granted.
+## Security and privacy
+
+- Use synthetic data only in this public repository.
+- Never commit student/staff personal information, passwords, OTPs, tokens, API keys, database URLs, payment details or private ERP exports.
+- A student's typed name is not identity verification. Phone ownership and the linked student record must be verified server-side.
+- OTP generation, delivery and verification must happen through an approved server-side provider—not browser JavaScript.
+- Privileged staff accounts need MFA, least-privilege access and audit trails.
+- Do not connect real school systems or migrate records without written school approval, privacy review, security testing and a rollback plan.
+
+Read [SECURITY.md](SECURITY.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PHASE-1-NOTES.md](docs/PHASE-1-NOTES.md).
+
+## Delivery roadmap
+
+1. **Phase 1 — Review prototype:** repository, responsive UI, architecture and security baseline.
+2. **Phase 2 — School approval:** requirements, data ownership, privacy, branding, role matrix, hosting and budget.
+3. **Phase 3 — Secure foundation:** database, server-side authentication, RBAC, MFA, audit logging and tests.
+4. **Phase 4 — Academic workflows:** attendance, timetable, assignments, examinations and notices.
+5. **Phase 5 — Operations and finance:** admissions, fees, receipts, library, transport and reporting.
+6. **Phase 6 — Pilot:** synthetic/test accounts, training, security review and backup/restore drills.
+7. **Phase 7 — ERP transition:** only after school approval, reconciliation, migration testing and rollback readiness.
+
+## Approval status
+
+**Proposal only.** The school must approve the project, branding, data processing, hosting, vendors, budget and production rollout. Do not describe this repository as an official school platform until formal approval is granted.
